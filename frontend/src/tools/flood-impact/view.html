@@ -1,0 +1,18 @@
+<header class="band"><h1>If the Mekong peaks this high, who gets hit?</h1>
+<div class="why"><p><b>Problem.</b> Relief supplies are placed before the flood peaks, but river forecasts give a flow at a gauge, not which provinces will suffer damage.</p>
+<p><b>Solution.</b> Learn from 21 years of records how the yearly peak flow at Kratie relates to serious damage in each province, then turn a flow into a chance per province.</p></div></header>
+<div class="band alt"><div class="bar"><div class="seg" id="mode"><button type="button" data-m="what" aria-pressed="true">Try a flow</button><button type="button" data-m="year" aria-pressed="false">Replay a past year</button></div>
+<label id="yl" hidden>Year<select id="yr"></select></label></div>
+<div id="sl"><label class="r" for="flow">Peak flow at Kratie: <b id="fo" style="color:var(--ink);font-size:18px"></b></label><input type="range" id="flow" min="30" max="64" step="0.5" value="58"><p class="dim small" id="near"></p></div>
+<div class="tool" style="margin-top:14px"><div><div id="map"></div><div class="key" id="key"></div></div><section aria-live="polite"><h2 id="lh"></h2><p class="dim small" id="ls" style="margin:6px 0 10px"></p><div id="list"></div></section></div></div>
+<section class="band"><h2>How good is it?</h2><p>Each year was predicted by a model that never saw that year.</p><div class="cols"><p><span class="big">0.74</span><br>accuracy score (AUC) for telling damaged province-years from the rest. 0.5 is guessing and 1 is perfect. Each province's past record alone gets 0.63.</p>
+<p><span class="big">53 of 105</span><br>of its yearly top-5 picks did report serious damage. Past record alone got 57, and random picks would get about 34.</p>
+<p><b>What that means.</b> The river tells you how bad the year will be. The past record tells you where. The model does not beat history at choosing the five provinces, so use it to judge scale, not to pick winners.</p></div>
+<h3 style="margin-top:28px">When it says 70%, is it 70%?</h3><div id="cal" style="max-width:720px;margin-top:10px"></div></section>
+<section class="band alt"><h2>What we learned building it</h2><ul>
+<li><b>Rainfall did not help.</b> Adding each province's May to October rain left the score unchanged (0.74), and it made the yearly top-5 picks worse. It was left out. The river level seems to carry more of the signal than local rain.</li>
+<li><b>Serious damage</b> means at least one of: a death, one report of 1,000 ha of crops or 5,000 people affected, or 50 houses damaged in the year. Only the largest single report is used for crops and people, because the source repeats the same flood across several reports.</li>
+<li><b>Records are uneven.</b> 2015 and 2016 show no serious floods anywhere, which matches low flows but may also be missing reports. Three 2009 crop figures for Ratanak Kiri are impossible (the largest is bigger than the province) and were dropped.</li>
+<li><b>No future data yet.</b> The flow series ends in 2016 and the model sees one number per year. A live version needs Mekong River Commission forecasts.</li>
+<li>A prototype. Do not use it to decide who gets help.</li></ul>
+<h3 style="margin-top:24px">Sources</h3><p class="small dim"><a href="https://data.humdata.org/dataset/disaster-loss-and-damage-data-for-cambodia">Disaster records, CamDi via UNDRR</a> (reports, 1996 to 2016, CC BY). <a href="https://zenodo.org/records/7803254">Kratie daily flow, Mekong data synthesis, from Mohammed et al. 2018</a> (m³ per second, 1924 to 2016, CC BY 4.0). <a href="https://data.humdata.org/dataset/khm-rainfall-subnational">Rainfall, CHIRPS via WFP</a> (tested, not used; CC BY). <a href="https://data.humdata.org/dataset/cod-ab-khm">Boundaries, OCHA</a> (CC BY-IGO).</p></section>

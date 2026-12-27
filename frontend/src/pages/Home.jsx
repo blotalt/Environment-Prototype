@@ -1,0 +1,77 @@
+import { useEffect, useRef, useState } from 'react';
+import { TOOLS } from '../lib/catalog.js';
+import { drawMap, esc, hideTip, load, ramp } from '../lib/kit.js';
+import ToolList from './ToolList.jsx';
+
+function RiskMap() {
+  const host = useRef(null);
+  const [note, setNote] = useState('Loading the map…');
+  useEffect(() => {
+    let gone = false;
+    Promise.all([load('data/communes.json'), load('data/provinces.json')])
+      .then(([communes, provinces]) => {
+        if (gone) return;
+        const colour = ramp(['#22356f', '#7a4a86', '#d8553f', '#ffd166']);
+        drawMap(host.current, communes.features, {
+          label: 'Map of Cambodian communes coloured by combined risk',
+          lines: provinces.features,
+          pick: () => (location.hash = 'risk-map'),
+          tip: (f) => `<b>${esc(f.properties.n)}</b><br>${esc(f.properties.d)}, ${esc(f.properties.p)}`,
+        }).paint(({ properties: { v } }) => v && colour(Math.sqrt(((v[0] + v[1] + v[2]) / 3) * v[9]) / 10));
+        setNote('');
+      })
+      .catch(() => !gone && setNote('The map did not load. Check that MySQL and Laravel are running, then reload the page.'));
+    return () => {
+      gone = true;
+      hideTip();
+    };
+  }, []);
+  return (
+    <>
+      {note && <p className="dim">{note}</p>}
+      <div id="home-map" ref={host} />
+    </>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <div className="band home">
+        <div>
+          <h1>Six tools for Cambodia's floods, droughts and storms</h1>
+          <p style={{ marginTop: 16 }}>
+            Open data on disasters in Cambodia is scattered across dozens of files. Each tool here takes one real problem and answers it with that
+            data, and shows how far to trust the answer.
+          </p>
+          <p style={{ marginTop: 16 }} className="dim">
+            Prototypes for learning and planning. Do not use them for safety decisions.
+          </p>
+        </div>
+        <div>
+          <RiskMap />
+          <p className="dim small" style={{ marginTop: 6 }}>
+            Combined flood, drought and storm risk by commune. Brighter is higher. Select a commune to open the risk map.
+          </p>
+        </div>
+      </div>
+      <div className="band alt" id="list">
+        <h2>Pick a problem</h2>
+        <ToolList rows={TOOLS} />
+      </div>
+      <div className="band">
+        <h2>25 project prototypes</h2>
+        <p style={{ marginTop: 10 }}>
+          First working pages for 25 project ideas, from lightning alerts to school upgrades. <a href="#projects">See all 25</a>
+        </p>
+      </div>
+      <div className="band alt">
+        <h2>Data and credit</h2>
+        <p style={{ marginTop: 10 }}>
+          Data comes from Open Development Cambodia, UNICEF, WFP, FAO, UNDRR, HeiGIT, OCHA, Sen1Floods11 and others. Each tool lists its sources, years
+          and licences at the bottom.
+        </p>
+      </div>
+    </>
+  );
+}

@@ -16,6 +16,12 @@ Credit Open Development Cambodia and the sources below in anything published fro
 | Flood mapper | [Sen1Floods11](https://github.com/cloudtostreet/Sen1Floods11), contains modified Copernicus Sentinel data 2018 | 5 Aug 2018 | Radar in dB, 10 m | **Check:** see repository |
 | Flood mapper | [Cambodia flood map comparison](https://zenodo.org/records/21113038) | 1 Oct 2024 | Water or not | MIT |
 | Flood impact | [Kratie daily flow, Mekong data synthesis](https://zenodo.org/records/7803254), from Mohammed et al. 2018 | 1924 to 2016 | m³ per second | CC BY 4.0 |
+| Projects 2, 3, 5, 6, 11, 12, 15, 16, 25 | [Open-Meteo](https://open-meteo.com/) weather model data, one point per province | 1 Jan to 25 Dec 2026, or live | °C, mm, km/h | CC BY 4.0, free service for non-commercial use |
+| Project 9 | [CAMS air quality via Open-Meteo](https://open-meteo.com/en/docs/air-quality-api) | Same | PM2.5 in µg/m³ | CC BY 4.0 |
+| Projects 17 to 19 | [GloFAS river flow via Open-Meteo](https://open-meteo.com/en/docs/flood-api) | 1997 to 2026 | m³ per second, modelled | CC BY 4.0 |
+| Projects 8, 9 | [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/active_fire/), VIIRS on NOAA-20 | 19 to 26 Dec 2026 | Fire detections | Open, credit NASA FIRMS |
+| Project 4 | [NOAA IBTrACS v04r01](https://www.ncei.noaa.gov/products/international-best-track-archive) | 1980 to 2025 | Position, wind in knots | Open, credit NOAA |
+| Project 14 | [Cereal yield, World Bank from FAO](https://data.worldbank.org/indicator/AG.YLD.CREL.KG?locations=KH) | 1961 to 2024 | kg per hectare | CC BY 4.0 |
 | Research assistant | 45 papers with a Creative Commons licence, quoted in passages | To 2026 | Text | Shown beside each passage |
 
 - `data/flood-access.json` is adapted from CC BY-SA data, so share it under CC BY-SA too.

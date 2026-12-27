@@ -1,0 +1,20 @@
+<header class="band"><h1>Which communes face the most risk, and why?</h1>
+<div class="why"><p><b>Problem.</b> Hazard and poverty data sit in separate files with different commune codes, so an official or NGO planner can't quickly see which communes need help first, or explain the choice.</p>
+<p><b>Solution.</b> One map that joins them for 1,646 communes, scores each one with a rule you can read and change, and shows every part of the score.</p></div></header>
+<div class="band alt"><div class="bar">
+<label>Show<select id="layer"><option value="risk">Combined risk</option><option value="1">Flood</option><option value="0">Drought</option><option value="2">Storm wind</option><option value="9">Child vulnerability</option><option value="dis">Where flood sources disagree</option></select></label>
+<label>Zoom to province<select id="prov"><option value="">All Cambodia</option></select></label>
+<label>Find a commune<input type="search" id="find" list="names" placeholder="Type a name" autocomplete="off"><datalist id="names"></datalist></label></div>
+<div class="tool"><div><div id="map"><p class="dim" id="wait">Loading commune boundaries…</p></div><div class="key" id="key"></div></div>
+<section aria-live="polite"><div id="card"></div></section></div></div>
+<section class="band"><h2>Highest combined scores</h2><p class="dim" id="ln"></p><div class="cols"><div><div class="scroll"><table><thead><tr><th>Commune</th><th>Province</th><th class="n">Risk</th></tr></thead><tbody id="top"></tbody></table></div></div>
+<div><h3>Change what counts</h3><p class="dim small">Combined risk is the square root of hazard × child vulnerability, both 0 to 10. Hazard is the weighted average of the three hazards. Set a weight to 0 to leave a hazard out.</p>
+<label class="r" for="w1">Flood weight <span id="o1"></span></label><input type="range" id="w1" min="0" max="3" step="1" value="1"><label class="r" for="w0">Drought weight <span id="o0"></span></label><input type="range" id="w0" min="0" max="3" step="1" value="1"><label class="r" for="w2">Storm wind weight <span id="o2"></span></label><input type="range" id="w2" min="0" max="3" step="1" value="1">
+<button type="button" id="reset">Reset weights</button></div></div></section>
+<section class="band alt"><h2>What to know before using it</h2><ul>
+<li>The scores come from UNICEF's index, which measures children's exposure. Treat them as a guide to all residents, not a measurement of them.</li>
+<li>The three hazard scales are not equal. 930 communes score 7 or more for storm wind, against 588 for flood and 426 for drought, so equal weights lean towards wind.</li>
+<li>Flood is scored by two sources. In 86 of 1,586 communes with both, one says high and the other says almost none. Check those on the ground first.</li>
+<li>7 communes have no UNICEF score because their name could not be matched to the 2026 boundaries. They stay grey. 117 others were matched on a close spelling.</li>
+<li>A prototype for planning and learning, not for emergency decisions.</li></ul>
+<h3 style="margin-top:24px">Sources</h3><p class="small dim"><a href="https://data.humdata.org/dataset/cambodia-children-s-climate-risk-index-ccri-subnational-risk-assessment">UNICEF Children's Climate Risk Index, Cambodia</a> (scores 0 to 10; inputs from 2010 to 2022; CC BY). <a href="https://github.com/WFP-VAM/prism-app">WFP PRISM flood hazard index</a> (0 to 100; undated; data licence not stated). <a href="https://data.humdata.org/dataset/cod-ab-khm">Commune boundaries, OCHA</a> (2026 update; simplified here; CC BY-IGO).</p></section>
