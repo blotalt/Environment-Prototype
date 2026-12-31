@@ -1,6 +1,6 @@
 // 17. Riverbank collapse monitor: repeated measurements to the bank edge give a rate and a date.
 import { esc, load } from '../../lib/kit.js';
-import { frame, slider, onInput, num, one, table, badge, store, today, lines, number, LEVELS, SRC, fail } from '../../lib/proto.js';
+import { frame, slider, onInput, num, one, table, badge, savedNote, store, today, lines, number, LEVELS, SRC, fail } from '../../lib/proto.js';
 
 const DAY = 864e5,
   SAMPLE = [
@@ -30,7 +30,7 @@ export function mount(root) {
       'A bank can lose many metres in one night. A slow average is not proof that a house is safe.',
       'Cracks in the ground, leaning trees or fresh slumps mean leave now, whatever the date here says.',
       'Collapse is most likely as the river falls after the flood peak. A straight line misses that.',
-      'Measurements are saved in the shared database, so do not use people’s names for buildings. Satellite water maps are not included yet.',
+      savedNote('Measurements', 'Measurements are saved in the shared database, so do not use people’s names for buildings.') + ' Satellite water maps are not included yet.',
     ],
     sources: SRC.river,
   });

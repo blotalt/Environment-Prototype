@@ -25,9 +25,11 @@ export function load(url, note) {
   return cache.get(url);
 }
 // Datasets come from the Laravel database. Trained model files are served as files.
+// The static build has no Laravel and reads the same data as plain files.
+export const STATIC = import.meta.env.MODE === 'static';
 const FILES = /flood-(impact|mapper)/;
 export const address = (url) =>
-  FILES.test(url) ? url.replace(/^data\//, '/api/files/') : url.replace(/^data\//, '/api/data/').replace(/\.json$/, '');
+  STATIC ? `/${url}` : FILES.test(url) ? url.replace(/^data\//, '/api/files/') : url.replace(/^data\//, '/api/data/').replace(/\.json$/, '');
 async function get(url, note) {
   const r = await fetch(address(url));
   if (!r.ok) throw Error(url + ' ' + r.status);

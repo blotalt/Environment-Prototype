@@ -1,5 +1,5 @@
 // Satellite flood mapper. mount() receives a detached element that already holds view.html.
-import { esc, load } from '../../lib/kit.js';
+import { address, esc, load } from '../../lib/kit.js';
 
 export function mount(root) {
   const $ = (i) => root.querySelector('#' + i);
@@ -115,7 +115,7 @@ export function mount(root) {
     cur = t;
     for (const b of $('thumbs').children) b.ariaPressed = b.dataset.i === t.id;
     const im = new Image();
-    im.src = `/api/files/flood-mapper/t${t.id}.png`;
+    im.src = address(`data/flood-mapper/t${t.id}.png`);
     await im.decode();
     if (cur !== t) return;
     cx.drawImage(im, 0, 0);

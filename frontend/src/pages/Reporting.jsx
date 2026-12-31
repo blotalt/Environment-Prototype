@@ -2,13 +2,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { load } from '../lib/kit.js';
 import { badge, download, int, sum, today } from '../lib/proto.js';
-import { api, report as problem } from '../lib/records.js';
+import { api, CHECK, report as problem, savedNote } from '../lib/records.js';
 
 const TYPE = { flood: ['Flood', 'ទឹកជំនន់'], storm: ['Storm', 'ខ្យល់ព្យុះ'], lightning: ['Lightning', 'រន្ទះបាញ់'], drought: ['Drought', 'រាំងស្ងួត'], fire: ['Fire', 'អគ្គិភ័យ'], bank: ['Riverbank collapse', 'បាក់ច្រាំងទន្លេ'] };
 const COUNT = { dead: ['Deaths', 'ស្លាប់'], hurt: ['Injured', 'រងរបួស'], houses: ['Houses damaged', 'ផ្ទះខូចខាត'], ha: ['Crops damaged (ha)', 'ដំណាំខូចខាត (ហិកតា)'] };
 const LIMITS = [
   'Two reports match when the type and commune are the same and the dates are close: 3 days, 14 for floods, 60 for drought. Real events can cross commune lines, which this misses.',
-  'There are no logins yet, so anyone who can open the site can add a report or update one. Keep it on your own network until logins are added.',
+  savedNote('Reports', 'There are no logins yet, so anyone who can open the site can add a report or update one. Keep it on your own network until logins are added.'),
   'A real version also needs checking by the district, offline use, and NCDM as a partner.',
   'Do not type names or phone numbers here.',
   'The Khmer labels are a draft. A fluent speaker must check them.',
@@ -30,7 +30,7 @@ function Duplicate({ match, commune, onMerge, onSeparate, busy }) {
       <b>This may already be reported.</b>
       <br />
       {TYPE[match.type][0]} in {commune} on {match.date}: {Object.entries(COUNT).map(([k, c]) => `${c[0].toLowerCase()} ${int(match[k])}`).join(', ')}.
-      <div className="seg" style={{ marginTop: 10 }}>
+      <div className="seg mt-2.5">
         <button type="button" data-a="merge" disabled={busy} onClick={onMerge}>
           Same event: use my new numbers
         </button>
@@ -60,7 +60,7 @@ export default function Reporting() {
         setPlaces(geo.features.map((f) => f.properties).sort((a, b) => a.n.localeCompare(b.n)));
         setRows(saved);
       } catch (e) {
-        if (!gone) problem(`The reports did not load. ${e.message} Check that MySQL and Laravel are running.`);
+        if (!gone) problem(`The reports did not load. ${e.message} ${CHECK}`);
       }
     };
     fetchAll();
@@ -151,7 +151,7 @@ export default function Reporting() {
         <h1>Can every disaster be reported once, and only once?</h1>
         <p className="kind">
           <span dangerouslySetInnerHTML={{ __html: badge('You enter the data', 0) }} />{' '}
-          <span className="dim">Reports are saved in the shared database, so everyone using this site sees them.</span>
+          <span className="text-dim">{savedNote('Reports', 'Reports are saved in the shared database, so everyone using this site sees them.')}</span>
         </p>
         <div className="why">
           <p>
@@ -244,7 +244,7 @@ export default function Reporting() {
             </p>
           </section>
         </div>
-        <h3 style={{ marginTop: 22 }}>Reports</h3>
+        <h3 className="mt-5.5">Reports</h3>
         <div className="scroll" id="list">
           <table>
             <thead>
@@ -273,7 +273,7 @@ export default function Reporting() {
                 })}
               {!list.length && (
                 <tr>
-                  <td colSpan="8" className="dim">
+                  <td colSpan="8" className="text-dim">
                     Nothing to show yet.
                   </td>
                 </tr>
@@ -281,7 +281,7 @@ export default function Reporting() {
             </tbody>
           </table>
         </div>
-        <p className="bar" style={{ marginTop: 14 }}>
+        <p className="bar mt-3.5">
           <button type="button" id="demo" disabled={busy || !rows} onClick={examples}>
             Add example reports
           </button>
@@ -300,7 +300,7 @@ export default function Reporting() {
             <li key={x}>{x}</li>
           ))}
         </ul>
-        <p className="small dim" style={{ marginTop: 14 }}>
+        <p className="small text-dim mt-3.5">
           Commune names: <a href="https://data.humdata.org/dataset/cod-ab-khm">OCHA</a>, CC BY-IGO.
         </p>
       </section>

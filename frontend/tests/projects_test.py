@@ -145,12 +145,12 @@ async def main():
             context, page = await open_page("projects", 1280)
             await page.route("**/api/records/**", lambda r: r.fulfill(status=500, body="{}"))
             await page.evaluate("location.hash = 'riverbank'")
-            await page.wait_for_selector(".problem")
-            check("a stopped database is explained", "MySQL" in await page.inner_text(".problem"))
+            await page.wait_for_selector("[role=alert]")
+            check("a stopped database is explained", "MySQL" in await page.inner_text("[role=alert]"))
             await page.fill("[name=site]", "Lost house")
             await page.click("#f button")
             await page.wait_for_timeout(500)
-            check("an unsaved entry is not shown as saved", "not saved" in await page.inner_text(".problem") and "Lost house" not in await page.inner_text("#sites"))
+            check("an unsaved entry is not shown as saved", "not saved" in await page.inner_text("[role=alert]") and "Lost house" not in await page.inner_text("#sites"))
             await context.close()
 
         async def forms_escape():

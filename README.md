@@ -58,6 +58,7 @@ The risk map and the flood access finder combine published scores. They have not
 ## What is where
 
 ```
+frontend/src/tailwind.css   Tailwind setup and site colours; style.css holds the shared look
 frontend/src/App.jsx        menu, pages and error messages
 frontend/src/pages/         pages written as React components
 frontend/src/ToolHost.jsx   shows a tool from tools/ inside React

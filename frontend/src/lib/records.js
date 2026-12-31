@@ -1,4 +1,12 @@
 // Records people type in. They are saved in the Laravel database and shared by everyone who uses the site.
+// The static build has no database, so there they stay in the visitor's own browser.
+import { STATIC } from './kit.js';
+import { localApi } from './local-records.js';
+
+// Says where entries go. Pages show this, so it must match the build.
+export const savedNote = (what, shared) => (STATIC ? `${what} are saved only in this browser. Nobody else can see them, and clearing browser data removes them.` : shared);
+export const CHECK = STATIC ? 'Reload the page to try again.' : 'Check that MySQL and Laravel are running.';
+
 let id;
 function browserId() {
   if (id) return id;
@@ -17,6 +25,7 @@ function browserId() {
 }
 
 export async function api(path, method = 'GET', body) {
+  if (STATIC) return localApi(path, method, body);
   const r = await fetch(`/api/records/${path}`, {
     method,
     headers: { Accept: 'application/json', 'X-Browser-Id': browserId(), ...(body && { 'Content-Type': 'application/json' }) },
@@ -38,7 +47,7 @@ export async function prefetch(kind) {
     kept[kind] = await api(kind);
   } catch (e) {
     kept[kind] = [];
-    report(`Saved entries did not load. ${e.message} Check that MySQL and Laravel are running.`);
+    report(`Saved entries did not load. ${e.message} ${CHECK}`);
   }
 }
 export function store(kind) {

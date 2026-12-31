@@ -1,0 +1,21 @@
+/* Tailwind for the React pages. style.css holds the shared look and the styles of the tools in tools/.
+   Tailwind's reset (preflight) is left out, because it would remove list bullets and spacing inside the tools.
+   The layer order lets a Tailwind class win over style.css. */
+@layer theme, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import './style.css' layer(components);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* Site colours as Tailwind classes, such as bg-panel and text-dim. */
+@theme inline {
+  --color-page: var(--bg);
+  --color-panel: var(--pan);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-accent: var(--acc);
+  --color-bar: #081028;
+  --color-problem: #7a1f12;
+  --font-display: 'Red Hat Display', system-ui, sans-serif;
+  --breakpoint-wide: 821px;
+}

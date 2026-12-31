@@ -1,6 +1,6 @@
 // 15. Pest outbreak warning: days in the last two weeks that suit each pest, plus field reports.
 import { esc } from '../../lib/kit.js';
-import { frame, dailyMap, fail, SRC, select, number, sum, one, lines, store, table, today, num, badge } from '../../lib/proto.js';
+import { frame, dailyMap, fail, SRC, select, number, sum, one, lines, savedNote, store, table, today, num, badge } from '../../lib/proto.js';
 
 const PEST = {
   bph: { n: 'Brown planthopper', t: [25, 30], rh: 80, act: 'Look at the base of the plants. Avoid routine spraying, which kills the insects that eat planthoppers.' },
@@ -22,7 +22,7 @@ export function mount(root) {
       'Suitable weather is not an outbreak. The crop, the season and natural enemies matter as much.',
       'The temperature and humidity ranges are general values. The 97 pest reports in your collection are too few to check them.',
       'In the live forecast, only the days in the forecast are counted, so levels start low.',
-      'Field checks are saved in the shared database, where every user can see them.',
+      savedNote('Field checks', 'Field checks are saved in the shared database, where every user can see them.'),
     ],
     sources: [SRC.wx, SRC.adm].join(' '),
   });

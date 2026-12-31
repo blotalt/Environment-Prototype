@@ -35,15 +35,20 @@ export default function App() {
 
   return (
     <>
-      <nav className="top" id="nav" aria-label="Tools">
+      <nav className="flex items-center gap-1 overflow-x-auto border-0 border-b border-solid border-line bg-bar px-[max(16px,calc((100%-1240px)/2),3vw)]" id="nav" aria-label="Tools">
         {MENU.map(([key, name]) => (
-          <a key={key} href={`#${key}`} aria-current={key === menu ? 'page' : undefined}>
+          <a
+            key={key}
+            href={`#${key}`}
+            aria-current={key === menu ? 'page' : undefined}
+            className={`min-h-12 flex-none border-0 border-b-3 border-solid py-[13px] no-underline hover:text-ink ${key === menu ? 'border-accent text-ink' : 'border-transparent'} ${key === 'home' ? 'pr-2 font-display text-base font-extrabold text-ink' : `px-2 text-[14px] ${key === menu ? '' : 'text-dim'}`}`}
+          >
             {name}
           </a>
         ))}
       </nav>
       {error && (
-        <div className="problem" role="alert">
+        <div className="sticky top-0 z-8 flex items-center justify-between gap-4 bg-problem px-[max(16px,3vw)] py-2.5" role="alert">
           <span>{error}</span>
           <button type="button" onClick={() => setError('')}>
             Close

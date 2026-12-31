@@ -242,7 +242,7 @@ export async function dailyMap(root, $, o) {
   return { draw, pick: (k) => ((prov = k), draw()), get: () => ({ W, day, prov }) };
 }
 
-export { store } from './records.js';
+export { savedNote, store } from './records.js';
 export function download(name, rows) {
   // A leading = + - @ would run as a formula in a spreadsheet, so text cells starting that way get a quote mark.
   const cell = (v) => {

@@ -1,6 +1,6 @@
 // 8. Forest fire watch: real satellite detections, grouped into places to patrol, plus patrol reports.
 import { esc, load, xy } from '../../lib/kit.js';
-import { frame, select, fail, SRC, table, int, one, provinces, provMap, heat, store, today, onInput } from '../../lib/proto.js';
+import { frame, select, fail, SRC, table, int, one, provinces, provMap, heat, savedNote, store, today, onInput } from '../../lib/proto.js';
 
 export function mount(root) {
   const saved = store('patrol');
@@ -15,7 +15,7 @@ export function mount(root) {
     limits: [
       'A point is heat seen from space. It can be farm burning, a factory or a real forest fire. This page does not separate forest from farmland.',
       'Small or short fires, and fires under cloud, are missed. Only the NOAA-20 satellite is included, and the saved week does not update by itself.',
-      'Reports are saved in the shared database, where every user can see them. There are no logins yet.',
+      savedNote('Reports', 'Reports are saved in the shared database, where every user can see them. There are no logins yet.'),
     ],
     sources: 'Fires: <a href="https://firms.modaps.eosdis.nasa.gov/active_fire/">NASA FIRMS</a>, VIIRS NOAA-20, near real time. ' + SRC.adm,
   });

@@ -1,6 +1,6 @@
 // 25. Disease and weather warning: weeks when rain and heat suit dengue or unsafe water, plus case counts.
 import { esc, load } from '../../lib/kit.js';
-import { frame, dailyMap, fail, SRC, select, sum, mean, one, int, lines, store, number, num, table, today, badge } from '../../lib/proto.js';
+import { frame, dailyMap, fail, SRC, select, sum, mean, one, int, lines, savedNote, store, number, num, table, today, badge } from '../../lib/proto.js';
 
 const D = {
   dengue: 'Dengue',
@@ -29,7 +29,7 @@ export function mount(root) {
       'Dengue rule: rain from 2 to 8 weeks ago and mean temperature over the last 2 weeks. Water illness rule: rain in the last week and UNICEF’s water and sanitation score.',
       'Both rules are simple guesses until they are tested on health ministry data.',
       'The live forecast has too little past rain for the dengue rule, so dengue shows no data there.',
-      'Enter counts only, never patient names. Counts are saved in the shared database, where every user can see them.',
+      'Enter counts only, never patient names. ' + savedNote('Counts', 'Counts are saved in the shared database, where every user can see them.'),
     ],
     sources: [SRC.wx, SRC.ccri, SRC.adm].join(' '),
   });

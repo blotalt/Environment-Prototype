@@ -1,6 +1,6 @@
 // 18. Tonle Sap health tracker: a modelled lake level from river flow, and a water quality log.
 import { esc, load } from '../../lib/kit.js';
-import { frame, select, number, onInput, num, fail, SRC, int, one, lines, bars, badge, store, table, today, mean, clamp, download } from '../../lib/proto.js';
+import { frame, select, number, onInput, num, fail, SRC, int, one, lines, bars, badge, savedNote, store, table, today, mean, clamp, download } from '../../lib/proto.js';
 
 const MN = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 // The lake follows the Mekong about a month late. Scaled to a usual range of about 1.3 m to 9 m.
@@ -26,7 +26,7 @@ export function mount(root) {
       'The lake level is not measured. It is scaled from Mekong flow at Kratie and has not been checked against a gauge. Swap in the 2002 to 2017 lake record first.',
       'In very wet years the estimate can go above any level on record. It ignores rain on the lake’s own basin and changes in the river bed.',
       'Water limits are general values for warm-water fish, not Cambodian law.',
-      'Tests are saved in the shared database, where every user can see them.',
+      savedNote('Tests', 'Tests are saved in the shared database, where every user can see them.'),
     ],
     sources: SRC.river,
   });

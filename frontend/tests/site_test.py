@@ -72,9 +72,13 @@ async def main():
             page = await open_page("flood-mapper")
             for tile in json.loads((ROOT / "data/flood-mapper/model.json").read_text())["tiles"]:
                 await page.click(f'[data-i="{tile["id"]}"]')
-                await page.wait_for_timeout(700)
-                got = [int(x) for x in (await page.get_attribute("#cv", "data-counts")).split(",")]
-                gap = max(abs(a - b) for a, b in zip(got, tile["conf"]))
+                # The picture may still be loading, so give the right counts up to 10 seconds to appear.
+                for _ in range(50):
+                    await page.wait_for_timeout(200)
+                    got = [int(x) for x in (await page.get_attribute("#cv", "data-counts") or "0,0,0,0").split(",")]
+                    gap = max(abs(a - b) for a, b in zip(got, tile["conf"]))
+                    if gap <= 10:
+                        break
                 check(f"flood mapper tile {tile['id']} matches Python", gap <= 10, f"largest gap {gap} pixels")
 
         async def flood_impact():
