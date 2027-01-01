@@ -40,7 +40,7 @@ export async function api(path, method = 'GET', body) {
 export const report = (message) => dispatchEvent(new CustomEvent('cdt-error', { detail: message }));
 
 // Which kind of record each tool uses. The shell loads them before the tool starts.
-export const USES = { disease: 'cases', 'forest-fire': 'patrol', pest: 'pests', riverbank: 'bank', 'tonle-sap': 'lake' };
+export const USES = { disease: 'cases', 'forest-fire': 'patrol', pest: 'pests', riverbank: 'bank', 'river-plastic': 'plastic', 'tonle-sap': 'lake' };
 const kept = {};
 export async function prefetch(kind) {
   try {

@@ -13,16 +13,16 @@ These are prototypes for learning and planning. **Do not use them for safety dec
 | Satellite flood mapper | Cloud hides floods from normal satellite photos | A small model that finds water in radar images |
 | Flood impact predictor | River forecasts don't say which provinces get hurt | River flow turned into a chance of damage per province |
 
-## 25 project prototypes
+## 31 project prototypes
 
-The [25 projects](http://localhost:8137/#projects) page links to a first working page for each project idea. They are for testing ideas with people, not finished products. Every page says at the top whether its numbers are real, assumed, simulated or typed in by the user.
+The [31 projects](http://localhost:8137/#projects) page links to a first working page for each project idea. They are for testing ideas with people, not finished products. Every page says at the top whether its numbers are real, assumed, simulated or typed in by the user.
 
 | Kind | Projects |
 |---|---|
-| Real data | 3 windstorm, 8 forest fire, 9 smoke, 10 rice advisor, 14 harvest |
-| Real data and assumptions | 2 storm houses, 4 typhoon, 5 city heat, 6 worker heat, 11 irrigation, 12 pond, 13 crop loss, 15 pests, 16 livestock, 18 Tonle Sap, 19 dams, 21 schools, 22 displacement, 24 planner, 25 disease |
+| Real data | 3 windstorm, 8 forest fire, 9 smoke, 10 rice advisor, 14 harvest, 27 trash and floods, 29 methane, 30 trash carts |
+| Real data and assumptions | 2 storm houses, 4 typhoon, 5 city heat, 6 worker heat, 11 irrigation, 12 pond, 13 crop loss, 15 pests, 16 livestock, 18 Tonle Sap, 19 dams, 21 schools, 22 displacement, 24 planner, 25 disease, 26 trash collection, 28 compost |
 | Simulated | 1 lightning, 7 house fire |
-| Typed in by the user | 17 riverbank, 20 reporting, 23 assistant |
+| Typed in by the user | 17 riverbank, 20 reporting, 23 assistant, 31 river plastic |
 
 - None has been tested with users or checked against real outcomes, except the harvest forecast, whose signals barely beat a simple guess.
 - The Khmer text is a draft. A fluent speaker must check it.

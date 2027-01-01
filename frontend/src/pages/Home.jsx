@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { TOOLS } from '../lib/catalog.js';
+import { PROJECTS } from '../lib/projects.js';
 import { drawMap, esc, hideTip, load, ramp } from '../lib/kit.js';
 import { CHECK } from '../lib/records.js';
 import ToolList from './ToolList.jsx';
@@ -61,9 +62,9 @@ export default function Home() {
         <ToolList rows={TOOLS} />
       </div>
       <div className="band">
-        <h2>25 project prototypes</h2>
+        <h2>{PROJECTS.length} project prototypes</h2>
         <p className="mt-2.5">
-          First working pages for 25 project ideas, from lightning alerts to school upgrades. <a href="#projects">See all 25</a>
+          First working pages for {PROJECTS.length} project ideas, from lightning alerts to trash collection. <a href="#projects">See all {PROJECTS.length}</a>
         </p>
       </div>
       <div className="band alt">

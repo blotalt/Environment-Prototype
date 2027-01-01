@@ -1,4 +1,4 @@
-// The 25 project prototypes: folder name, number, name, problem, what the page does.
+// The project prototypes: folder name, number, name, problem, what the page does.
 export const GROUPS = [
   ['Lightning and storms', [
     ['lightning', 1, 'Lightning safety', 'Farmers are struck in open fields.', 'Replays a simulated storm with three sensors and an alert rule.'],
@@ -34,6 +34,14 @@ export const GROUPS = [
     ['assistant', 23, 'Khmer disaster assistant', 'People need short advice in Khmer.', 'Answers from eight safety cards, by text or voice.'],
     ['planner', 24, 'Commune climate planner', 'Small budgets, long wish lists.', 'Builds a costed list of fixes for a commune.'],
     ['disease', 25, 'Disease and weather warning', 'Clinics see outbreaks late.', 'Flags weather that suits disease.'],
+  ]],
+  ['Trash and plastic', [
+    ['trash-collection', 26, 'Trash collection planner', 'A collection rate hides the size of the gap.', 'Ranks provinces by trash left behind and sizes the trucks.'],
+    ['trash-flood', 27, 'Trash and flood overlap', 'Trash and flood plans are made apart.', 'Maps where uncollected trash and floods meet.'],
+    ['trash-compost', 28, 'Food waste to compost', 'Over half of all trash is food.', 'Works out the compost, and the price that covers its cost.'],
+    ['trash-methane', 29, 'Waste methane tracker', 'Few places track gas from dumps.', 'Follows modelled methane by month and tries a cut.'],
+    ['trash-bins', 30, 'Phnom Penh cart planner', 'Outer districts have almost no carts.', 'Gives new carts to the most crowded khans first.'],
+    ['river-plastic', 31, 'River plastic counter', 'Nobody knows how much a city adds.', 'Scales up bridge counts and compares two bridges.'],
   ]],
 ];
 export const PROJECTS = GROUPS.flatMap(([, list]) => list);

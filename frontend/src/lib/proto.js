@@ -1,4 +1,4 @@
-// Shared parts of the 25 project prototypes: page frame, inputs, charts, weather and saved records.
+// Shared parts of the project prototypes: page frame, inputs, charts, weather and saved records.
 import { esc, load, drawMap, ramp, showTip, hideTip } from './kit.js';
 
 export const C = { calm: '#2b4a94', watch: '#f7e463', alert: '#ff9a3c', severe: '#e8452c' };
@@ -40,6 +40,7 @@ export const SRC = {
   drought:
     'Rain: <a href="https://data.humdata.org/dataset/khm-rainfall-subnational">CHIRPS via WFP</a>, CC BY. Vegetation health: <a href="https://www.fao.org/giews/earthobservation/country/index.jsp?code=KHM&lang=en">FAO GIEWS</a>, FAO terms.',
   ccri: 'Commune scores: <a href="https://data.humdata.org/dataset/cambodia-children-s-climate-risk-index-ccri-subnational-risk-assessment">UNICEF climate risk index</a>, 0 to 10, CC BY.',
+  trash: 'Trash: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9322170/">Pheakdey et al. 2022</a>, CC BY 4.0.',
   adm: 'Boundaries: <a href="https://data.humdata.org/dataset/cod-ab-khm">OCHA</a>, CC BY-IGO.',
 };
 

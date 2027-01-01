@@ -1,11 +1,11 @@
-import { GROUPS } from '../lib/projects.js';
+import { GROUPS, PROJECTS } from '../lib/projects.js';
 import ToolList from './ToolList.jsx';
 
 export default function Projects() {
   return (
     <>
       <header className="band">
-        <h1>25 project prototypes</h1>
+        <h1>{PROJECTS.length} project prototypes</h1>
         <p className="mt-3.5">
           Each one is a first working page to test an idea with real people. Some run on real data, some on simulated data, and every page says which at
           the top.

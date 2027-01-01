@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 /** Reads the reference tables and returns each dataset in the compact shape the React tools expect. */
 class Datasets
 {
-    public const NAMES = ['provinces', 'districts', 'communes', 'flood-access', 'weather', 'drought', 'rivers', 'fires', 'storms', 'yield', 'papers', 'passages'];
+    public const NAMES = ['provinces', 'districts', 'communes', 'flood-access', 'weather', 'drought', 'rivers', 'fires', 'storms', 'yield', 'papers', 'passages', 'trash'];
 
     public const WEATHER = ['tx', 'tn', 'rh', 'rain', 'gust', 'et0', 'cape', 'pm'];
 
@@ -27,6 +27,7 @@ class Datasets
             'yield' => (object) DB::table('yields')->orderBy('year')->pluck('kg_per_ha', 'year')->all(),
             'papers' => ['papers' => self::rows('papers', ['code', 'title', 'authors', 'year', 'venue', 'link', 'licence', 'topics', 'scope'], 'code')],
             'passages' => self::rows('passages', ['paper_code', 'page', 'body']),
+            'trash' => self::trash(),
         };
 
         return is_string($data) ? $data : self::encode($data);
@@ -117,6 +118,22 @@ class Datasets
         }
 
         return (object) $out;
+    }
+
+    /** @return array{prov: object, makeup: array, methane: array, khans: array} */
+    private static function trash(): array
+    {
+        $methane = DB::table('waste_methane')->orderBy('place')->orderBy('month')->get();
+        $by = fn (string $level) => (object) $methane->where('level', $level)->groupBy('place')->map(fn ($rows) => $rows->pluck('tonnes')->all())->all();
+
+        return [
+            'prov' => (object) DB::table('waste_provinces')->orderBy('province_code')->get()->mapWithKeys(fn ($p) => [$p->province_code => [
+                $p->districts, $p->districts_served, $p->generated_t_day, $p->collected_t_day, $p->landfills, $p->landfill_ha, $p->incinerators,
+            ]])->all(),
+            'makeup' => self::rows('waste_makeup', ['place', 'province_code', 'food', 'paper', 'plastic', 'metal', 'textile', 'glass', 'wood', 'other']),
+            'methane' => ['months' => $methane->pluck('month')->unique()->sort()->values()->all(), 'prov' => $by('province'), 'city' => $by('city')],
+            'khans' => self::rows('waste_khans', ['district_code', 'name', 'people', 'km2', 'carts', 'poor_communities'], 'district_code'),
+        ];
     }
 
     private static function fires(): array

@@ -7,7 +7,7 @@ import Reporting from './pages/Reporting.jsx';
 import ToolHost, { hasTool } from './ToolHost.jsx';
 
 const PAGES = { home: Home, projects: Projects, reporting: Reporting };
-const MENU = [['home', 'Cambodia disaster tools'], ['projects', '25 projects'], ...TOOLS];
+const MENU = [['home', 'Cambodia disaster tools'], ['projects', `${PROJECTS.length} projects`], ...TOOLS];
 
 const listen = (fn) => {
   addEventListener('hashchange', fn);

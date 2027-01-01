@@ -19,7 +19,7 @@ class DatasetSeeder extends Seeder
     {
         DB::transaction(function () {
             // Lists without a natural key are replaced as a whole.
-            foreach (['passages', 'storm_points', 'storms', 'fires', 'river_flows', 'river_sites', 'schools', 'evacuation_sites'] as $t) {
+            foreach (['passages', 'storm_points', 'storms', 'fires', 'river_flows', 'river_sites', 'schools', 'evacuation_sites', 'waste_makeup', 'waste_methane'] as $t) {
                 DB::table($t)->delete();
             }
             $this->places();
@@ -28,6 +28,7 @@ class DatasetSeeder extends Seeder
             $this->rivers();
             $this->events();
             $this->papers();
+            $this->trash();
         });
         foreach (Datasets::NAMES as $name) {
             Cache::forget("dataset.$name");
@@ -139,6 +140,28 @@ class DatasetSeeder extends Seeder
             $rows[] = ['year' => $year, 'kg_per_ha' => $kg];
         }
         $this->put('yields', $rows, ['year']);
+    }
+
+    private function trash(): void
+    {
+        $trash = $this->read('trash');
+        $cols = ['districts', 'districts_served', 'generated_t_day', 'collected_t_day', 'landfills', 'landfill_ha', 'incinerators'];
+        $rows = [];
+        foreach ($trash['prov'] as $code => $p) {
+            $rows[] = ['province_code' => $code] + array_combine($cols, $p);
+        }
+        $this->put('waste_provinces', $rows, ['province_code']);
+        $this->put('waste_makeup', array_map(fn ($m) => array_combine(['place', 'province_code', 'food', 'paper', 'plastic', 'metal', 'textile', 'glass', 'wood', 'other'], $m), $trash['makeup']));
+        $rows = [];
+        foreach (['prov' => 'province', 'city' => 'city'] as $key => $level) {
+            foreach ($trash['methane'][$key] as $place => $tonnes) {
+                foreach ($tonnes as $i => $t) {
+                    $rows[] = ['level' => $level, 'place' => $place, 'month' => $trash['methane']['months'][$i], 'tonnes' => $t];
+                }
+            }
+        }
+        $this->put('waste_methane', $rows);
+        $this->put('waste_khans', array_map(fn ($k) => array_combine(['district_code', 'name', 'people', 'km2', 'carts', 'poor_communities'], $k), $trash['khans']), ['district_code']);
     }
 
     private function papers(): void

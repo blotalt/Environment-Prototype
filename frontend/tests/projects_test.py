@@ -1,4 +1,4 @@
-"""Drive the 25 project prototypes in a real browser: python tests/projects_test.py [screenshot folder]
+"""Drive the 31 project prototypes in a real browser: python tests/projects_test.py [screenshot folder]
 
 Same needs as site_test.py, and the Vite address, because it imports the tools one by one.
 It adds a few records and removes them again, so point Laravel at a test database. The live forecast is replaced by a refusal, so the test needs no connection.
@@ -75,13 +75,23 @@ LOGIC = """async () => {
   is('unusual week', Z.unusual(12, [3, 4, 2, 5, 3, 4]).high, 1); is('usual week', Z.unusual(5, [3, 4, 2, 5, 3, 4]).high, 0);
   const Po = await m('tools/pond/tool.js'), day = {rain: Array(50).fill(0), et0: Array(50).fill(0)};
   is('pond with 100 m3 and 4 m3 a day', Po.run(day, 0, {area: 100, depth: 1, full: 100, catch: 0, runoff: 0, seep: 0, people: 100, litres: 40, cows: 0}).dry, 23);
+  const TC = await m('tools/trash-collection/tool.js'), tp = TC.plan({made: 767, taken: 123, target: 60, load: 5, trips: 2, cost: 25});
+  is('Prey Veng to 60% needs 337.2 t more', tp.extra, 337.2, 1e-6); is('and 34 trucks', tp.trucks, 34); is('a met target needs nothing', TC.plan({made: 100, taken: 90, target: 60, load: 5, trips: 2, cost: 25}).trucks, 0);
+  const TF = await m('tools/trash-flood/tool.js'), ex = TF.exposed({'0101': [100, 20, 40], '0102': [300, 60, null], '0201': [50, null, 5]}, 1);
+  is('districts add up to a province', ex.KH01.wet / ex.KH01.people, 0.2, 1e-9); is('a province with no figure is left out', ex.KH02 === undefined, true); is('no flood means no overlap', TF.overlap(600, 0, 600, 70), 0);
+  const Co = (await m('tools/trash-compost/tool.js')).compost({tonnes: 365, food: 71, caught: 30, yields: 30, price: 60, cost: 20});
+  is('compost input', Co.input, 77.745, 1e-6); is('break-even price', Co.even, 66.667, 0.01); is('sold under break-even loses money', Co.profit < 0, true);
+  is('methane to CO2', (await m('tools/trash-methane/tool.js')).co2e(10), 270);
+  const B = (await m('tools/trash-bins/tool.js')).share([{people: 1000, carts: 1}, {people: 900, carts: 0}, {people: 100, carts: 1}], 3);
+  is('carts go to the most crowded', B.map(k => k.add).join() === '1,2,0', true);
+  is('bridge count scaled to the river', (await m('tools/river-plastic/tool.js')).flux({items: 4, minutes: 10, watched: 15, width: 900}), 1440, 1e-9);
   return out;
 }"""
 
 
 async def main():
     url = os.environ.get("SITE", "http://localhost:8137") + "/"
-    check("25 projects listed", len(IDS) == 25, str(len(IDS)))
+    check("31 projects listed", len(IDS) == 31, str(len(IDS)))
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path=os.environ.get("CHROME"), args=["--no-sandbox"])
         gate = asyncio.Semaphore(4)
@@ -163,16 +173,31 @@ async def main():
             await page.wait_for_selector("#clear", state="hidden")
             await context.close()
 
+        async def plastic():
+            context, page = await open_page("river-plastic", 1280)
+            await page.fill("[name=bridge]", "<b>Test bridge</b>")
+            await page.fill("#items", "10")
+            await page.fill("#width", "5")
+            await page.click("#f button")
+            check("a river narrower than the watched water is refused", await page.is_visible("#msg"))
+            await page.fill("#width", "150")
+            await page.click("#f button")
+            await page.wait_for_selector("#clear:not([hidden])")
+            check("count is scaled up and escaped", "600 an hour" in await page.inner_text("#log") and await page.locator("#log b").count() == 0)
+            await page.click("#clear")
+            await page.wait_for_selector("#clear", state="hidden")
+            await context.close()
+
         async def logic():
             context, page = await open_page("projects", 1280)
-            check("index links to 25", await page.locator("#view .list a").count() == 25)
+            check("index links to 31", await page.locator("#view .list a").count() == 31)
             for name, ok, detail in await page.evaluate(LOGIC):
                 check(name, ok, detail)
             await context.close()
 
-        await asyncio.gather(logic(), reporting(), forms_escape(), database_down(), *[tool(i, w) for i in IDS for w in (1280, 390)])
+        await asyncio.gather(logic(), plastic(), reporting(), forms_escape(), database_down(), *[tool(i, w) for i in IDS for w in (1280, 390)])
         await browser.close()
-    print(f"{len(failures)} failed" if failures else "all 25 projects passed")
+    print(f"{len(failures)} failed" if failures else "all 31 projects passed")
     sys.exit(bool(failures))
 
 

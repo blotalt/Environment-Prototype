@@ -84,6 +84,7 @@ class ApiTest extends TestCase
             'pests' => ['date' => '2026-12-26', 'pest' => 'bph', 'where' => 'Bavel', 'count' => 6],
             'cases' => ['date' => '2026-12-26', 'clinic' => 'Clinic 1', 'n' => 4],
             'lake' => ['date' => '2026-12-26', 'place' => 'Chhnok Tru', 'do' => 5.5, 'ph' => 7.1, 'tu' => 40, 'te' => 29, 'kg' => 3.2, 'l' => 0],
+            'plastic' => ['bridge' => 'Bridge 1', 'date' => '2026-12-26', 'minutes' => 10, 'watched' => 15, 'width' => 300.5, 'items' => 12],
         ] as $kind => $row) {
             $this->browser()->postJson("/api/records/$kind", $row)->assertCreated();
             $got = $this->browser('b')->getJson("/api/records/$kind")->assertOk()->assertJsonCount(1)->json(0);
@@ -106,6 +107,9 @@ class ApiTest extends TestCase
     {
         foreach ([['type' => 'war'], ['commune' => '999999'], ['dead' => -1], ['houses' => 1.5], ['date' => '2126-01-01'], ['date' => 'x']] as $bad) {
             $this->browser()->postJson('/api/records/reports', $this->report($bad))->assertUnprocessable();
+        }
+        foreach ([['minutes' => 0], ['watched' => 400], ['items' => -1]] as $bad) {
+            $this->browser()->postJson('/api/records/plastic', $bad + ['bridge' => 'x', 'date' => '2026-12-26', 'minutes' => 10, 'watched' => 15, 'width' => 300, 'items' => 12])->assertUnprocessable();
         }
         $this->browser()->postJson('/api/records/users', [])->assertNotFound();
         $this->getJson('/api/data/users')->assertNotFound();

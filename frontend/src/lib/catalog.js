@@ -1,4 +1,4 @@
-// The six main tools: folder name, name, problem, solution. The 25 projects are in projects.js.
+// The six main tools: folder name, name, problem, solution. The project prototypes are in projects.js.
 export const TOOLS = [
   ['risk-map', 'Commune risk map', 'Risk data is scattered, so it is hard to say who needs help first.', 'One map that scores each commune and shows why.'],
   ['drought', 'Drought early warning', 'Drought is noticed only after crops fail.', 'Monthly alerts from rain and crop greenness.'],

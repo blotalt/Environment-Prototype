@@ -34,6 +34,11 @@ class RecordController extends Controller
                 'date' => $date, 'place' => ['place', ['required', 'string', 'max:60']], 'do' => ['oxygen', $value(2000)], 'ph' => ['ph', $value(14)],
                 'tu' => ['turbidity', $value(2000)], 'te' => ['temperature', $value(2000)], 'kg' => ['catch_kg', $value(100000)], 'l' => ['level', ['required', 'integer', 'between:0,3']],
             ]],
+            'plastic' => ['plastic_counts', [
+                'bridge' => ['bridge', ['required', 'string', 'max:60']], 'date' => $date,
+                'minutes' => ['minutes', ['required', 'numeric', 'between:1,1440']], 'watched' => ['watched_m', ['required', 'numeric', 'between:0.5,5000']],
+                'width' => ['river_m', ['required', 'numeric', 'between:1,5000', 'gte:watched']], 'items' => ['items', $count],
+            ]],
             'reports' => ['disaster_reports', [
                 'type' => ['type', ['required', Rule::in(['flood', 'storm', 'lightning', 'drought', 'fire', 'bank'])]],
                 'date' => $date, 'commune' => ['commune_code', ['required', 'string', 'exists:communes,code']],

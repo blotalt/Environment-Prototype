@@ -22,6 +22,9 @@ Credit Open Development Cambodia and the sources below in anything published fro
 | Projects 8, 9 | [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/active_fire/), VIIRS on NOAA-20 | 19 to 26 Dec 2026 | Fire detections | Open, credit NASA FIRMS |
 | Project 4 | [NOAA IBTrACS v04r01](https://www.ncei.noaa.gov/products/international-best-track-archive) | 1980 to 2025 | Position, wind in knots | Open, credit NOAA |
 | Project 14 | [Cereal yield, World Bank from FAO](https://data.worldbank.org/indicator/AG.YLD.CREL.KG?locations=KH) | 1961 to 2024 | kg per hectare | CC BY 4.0 |
+| Projects 26 to 28 | [Pheakdey et al. 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9322170/), Tables 2 and 3 | 2021, make-up from various years | Tonnes per day, % of weight | CC BY 4.0 |
+| Project 29 | [Climate TRACE via HDX](https://data.humdata.org/dataset/khm-climate-trace), modelled | Dec 2024 to Oct 2026 | Tonnes of methane a month | CC BY 4.0 |
+| Project 30 | [Trash carts in Phnom Penh, Open Development Cambodia](https://data.opendevelopmentcambodia.net/dataset/number-of-trash-cart-in-phnom-penh), from Sahmakum Teang Tnaut | 2018 | Carts, people, km² | **Check:** not stated |
 | Research assistant | 45 papers with a Creative Commons licence, quoted in passages | To 2026 | Text | Shown beside each passage |
 
 - `data/flood-access.json` is adapted from CC BY-SA data, so share it under CC BY-SA too.
